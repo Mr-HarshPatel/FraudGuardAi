@@ -1,0 +1,13 @@
+{
+  "name": "fraudguard-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-based payment review with an exported LightGBM model",
+  "scripts": {
+    "test": "node test_csv.js && node test_release.js",
+    "start": "python3 -m http.server 8080 --directory dist"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

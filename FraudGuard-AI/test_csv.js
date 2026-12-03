@@ -1,0 +1,14 @@
+const assert=require('assert'),fs=require('fs'),E=require('./dist/engine.js'),m=JSON.parse(fs.readFileSync('./dist/model.json'));
+const fields=['TransactionID',...m.features.filter(f=>!f.optional).map(f=>f.name)];
+const cells=fields.map(f=>f==='TransactionID'?'TEST-1':f==='TransactionAmt'?'100':'');
+const csv=fields.join(',')+'\n'+cells.join(',')+'\n';
+assert.equal(E.importCSV(csv,m).length,1);
+assert.deepEqual(E.parseCSV('a,b\r\n"a,b","x""y"\r\n'),[['a','b'],['a,b','x"y']]);
+assert.throws(()=>E.parseCSV('a\n"unclosed'),/Unclosed/);
+assert.throws(()=>E.parseCSV('a\n"closed"garbage'),/Unexpected/);
+assert.throws(()=>E.importCSV('TransactionID,TransactionAmt\na,10',m),/Missing/);
+assert.throws(()=>E.importCSV(csv+cells.join(',')+'\n',m),/Duplicate TransactionID/);
+assert.throws(()=>E.importCSV('a,a\n1,2',m),/duplicate/);
+const invalid=[...cells];invalid[fields.indexOf('TransactionAmt')]='-10';assert.throws(()=>E.importCSV(fields.join(',')+'\n'+invalid.join(','),m),/nonnegative/);
+const labelCSV=fields.join(',')+',isFraud\n'+cells.join(',')+',1\n';assert.equal(E.importCSV(csv,m)[0].score,E.importCSV(labelCSV,m)[0].score);
+console.log('CSV contract checks passed.');

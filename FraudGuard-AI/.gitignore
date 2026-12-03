@@ -1,0 +1,22 @@
+# Private data, fitted estimators and local configuration
+.env
+.env.*
+!.env.example
+.openai/
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+*.csv
+*.csv.gz
+*.zip
+*.npy
+*.npz
+*.joblib
+*.pkl
+*.parquet
+work/
+outputs/
